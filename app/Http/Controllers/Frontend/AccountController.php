@@ -3,42 +3,122 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Support\Phone;
 use App\Support\Storefront;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class AccountController extends Controller
 {
-    public function Dashboard()
+    public function Dashboard(Request $request)
     {
-        return Storefront::view('account');
+        return $this->screen('account', $request, ['addressCount' => $request->user()->addresses()->count()]);
     } // End Method
 
-    public function Profile()
+    public function Profile(Request $request)
     {
-        return Storefront::view('account_profile');
+        return $this->screen('account_profile', $request, ['defaultAddress' => $request->user()->addresses()->with(['district', 'area'])->first()]);
     } // End Method
 
-    public function ProfileEdit()
+    public function ProfileEdit(Request $request)
     {
-        return Storefront::view('account_profile_edit');
+        return $this->screen('account_profile_edit', $request);
     } // End Method
 
-    public function Addresses()
+    public function ProfileUpdate(Request $request)
     {
-        return Storefront::view('account_addresses');
+        $user = $request->user();
+        $request->merge(['phone' => Phone::normalize($request->input('phone')), 'email' => mb_strtolower((string) $request->input('email'))]);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:190', Rule::unique(User::class)->ignore($user->id)],
+            'phone' => ['required', 'regex:'.Phone::PATTERN, Rule::unique(User::class)->ignore($user->id)],
+        ], ['phone.regex' => 'Enter a valid Bangladeshi mobile number (01XXXXXXXXX).']);
+
+        // Changing the sign-in email asks for the password, so a borrowed session cannot take over the account.
+        if ($data['email'] !== $user->email) {
+            $request->validate(['current_password' => ['required', 'current_password:web']]);
+            $user->email_verified_at = null;
+        }
+
+        $user->fill($data)->save();
+
+        return redirect()->route('frontend.account.profile')->with('success', 'Your profile was saved.');
     } // End Method
 
-    public function Orders()
+    public function AvatarStore(Request $request)
     {
-        return Storefront::view('account_orders');
+        $request->validate(['avatar' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072', 'dimensions:max_width=6000,max_height=6000']]);
+
+        $user = $request->user();
+        $this->deleteAvatar($user);
+        $user->update(['avatar' => $request->file('avatar')->store('avatars', 'public')]);
+
+        return back()->with('success', 'Profile photo updated.');
     } // End Method
 
-    public function Settings()
+    public function AvatarDelete(Request $request)
     {
-        return Storefront::view('account_settings');
+        $this->deleteAvatar($request->user());
+        $request->user()->update(['avatar' => null]);
+
+        return back()->with('success', 'Profile photo removed.');
+    } // End Method
+
+    public function Orders(Request $request)
+    {
+        return $this->screen('account_orders', $request);
     } // End Method
 
     public function OrderDetail(string $order)
     {
-        return Storefront::view('account_order', [], ['no' => $order]);
+        // Saved order history arrives with checkout (Phase 7). Until then, demo orders are tracked per browser.
+        return redirect()->route('frontend.track_order', ['order' => $order]);
+    } // End Method
+
+    public function Settings(Request $request)
+    {
+        return $this->screen('account_settings', $request);
+    } // End Method
+
+    public function SettingsUpdate(Request $request)
+    {
+        $request->user()->update([
+            'email_offers' => $request->boolean('email_offers'),
+            'sms_updates' => $request->boolean('sms_updates'),
+        ]);
+
+        return back()->with('success', 'Your preferences were saved.');
+    } // End Method
+
+    public function Destroy(Request $request)
+    {
+        $request->validateWithBag('userDeletion', ['password' => ['required', 'current_password:web']]);
+
+        $user = $request->user();
+        Auth::guard('web')->logout();
+        $this->deleteAvatar($user);
+        $user->delete();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('frontend.home')->with('success', 'Your account was deleted.');
+    } // End Method
+
+    private function screen(string $page, Request $request, array $data = [])
+    {
+        return Storefront::view($page, [], [], $data + ['user' => $request->user()]);
+    } // End Method
+
+    private function deleteAvatar(User $user): void
+    {
+        if ($user->avatar) {
+            Storage::disk('public')->delete($user->avatar);
+        }
     } // End Method
 }

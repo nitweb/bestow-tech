@@ -3,6 +3,7 @@
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\EnsureAdminHasPermission;
 use App\Http\Middleware\EnsureAdminIsActive;
+use App\Http\Middleware\EnsureCustomerIsActive;
 use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use Illuminate\Foundation\Application;
@@ -24,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth' => Authenticate::class,
             'guest' => RedirectIfAuthenticated::class,
             'admin.active' => EnsureAdminIsActive::class,
+            'customer.active' => EnsureCustomerIsActive::class,
             'super' => EnsureSuperAdmin::class,
             'permission' => EnsureAdminHasPermission::class,
         ]);

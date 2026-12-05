@@ -12,7 +12,6 @@ export default defineConfig({
                 'resources/js/admin.js',
                 'resources/css/frontend.css',
                 'resources/js/frontend/core.js',
-                'resources/js/frontend/pages/account.js',
                 'resources/js/frontend/pages/home.js',
                 'resources/js/frontend/pages/listing.js',
                 'resources/js/frontend/pages/misc.js',

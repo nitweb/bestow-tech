@@ -12,6 +12,6 @@ document.addEventListener('submit', async (event) => {
     const form = event.target.closest('form[data-confirm]');
     if (!form) return;
     event.preventDefault();
-    const answer = await window.Swal?.fire({ title: form.dataset.confirm, text: 'This cannot be undone.', icon: 'warning', showCancelButton: true, confirmButtonText: 'Delete', confirmButtonColor: '#ed1c24' });
+    const answer = await window.Swal?.fire({ title: form.dataset.confirm, text: form.dataset.confirmText ?? 'This cannot be undone.', icon: 'warning', showCancelButton: true, confirmButtonText: form.dataset.confirmButton ?? 'Delete', confirmButtonColor: '#ed1c24' });
     if (answer?.isConfirmed) form.submit();
 });

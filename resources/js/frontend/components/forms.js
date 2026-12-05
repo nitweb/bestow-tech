@@ -3,7 +3,7 @@
   const BT = window.BT, { $, $$, notify } = BT;
   const rules = {
     phone: v => /^(\+?88)?01[3-9]\d{8}$/.test(v.replace(/[\s-]/g, '')) || 'Enter a valid Bangladeshi mobile number (01XXXXXXXXX).',
-    password: (v, f) => f.dataset.form === 'login' || (v.length >= 8 && /\d/.test(v) && /[a-z]/i.test(v)) || 'Use at least 8 characters with letters and numbers.',
+    password: (v, f) => f.dataset.form === 'login' || f.hasAttribute('data-existing-password') || (v.length >= 8 && /\d/.test(v) && /[a-z]/i.test(v)) || 'Use at least 8 characters with letters and numbers.',
     password_confirmation: (v, f) => v === f.elements.password.value || 'Passwords do not match.',
   };
   function check(el, form) {
@@ -21,19 +21,12 @@
       contact: { ok: ['Message submitted successfully', 'Our team will get back to you shortly.'] },
       newsletter: { ok: ['You are subscribed', 'Watch your inbox for offers and new arrivals.'] },
       complaint: { ok: ['Request received', 'Our service team will contact you about it.'] },
-      register: { ok: ['Account created successfully', 'Welcome to Bestow Tech.'], then: () => (location.href = '/account') },
-      login: { ok: ['Welcome back', 'You are now signed in.'], then: () => (location.href = '/account') },
-      forgot: { ok: ['Check your email', 'If an account exists, a reset link will be sent. (Demo: no email is sent.)'] },
-      profile: { ok: ['Profile updated', 'Your details have been saved.'], keep: true, then: () => (location.href = '/account/profile') },
-      password: { ok: ['Password updated', 'Demo only: connect the backend to change real passwords.'] },
-      settings: { ok: ['Settings saved', 'Your preferences have been updated.'], keep: true },
-      address: { ok: ['Address saved', 'Your address book is up to date.'] },
       review: { ok: ['Review submitted', 'Thank you for sharing your experience.'], fail: 'Review not submitted' },
       order: { ok: ['Order placed successfully', 'Demo order: no payment is taken.'], then: o => (location.href = '/order-success/' + o.no) },
     },
   };
   document.addEventListener('submit', async e => {
-    const form = e.target.closest('form[data-form]'); if (!form) return; e.preventDefault();
+    const form = e.target.closest('form[data-form]'); if (!form || form.hasAttribute('data-server')) return; e.preventDefault();
     if (form.dataset.busy) return;
     const fields = [...form.elements].filter(el => el.name && el.type !== 'hidden' && !el.closest('[hidden]'));
     const bad = fields.filter(el => !check(el, form));
@@ -49,5 +42,24 @@
     } catch (err) { notify.close(); form.dispatchEvent(new CustomEvent('bt:error', { bubbles: true, detail: err.message })); notify.error(h.fail || 'Something went wrong', err.message); }
     finally { delete form.dataset.busy; btns.forEach(b => (b.disabled = false)); }
   });
+  const lock = form => { form.dataset.busy = 1; setTimeout(() => $$('button', form).forEach(b => (b.disabled = true))); };
+  /* Forms that post to Laravel: check the fields, ask first when data-confirm is set, then submit normally. */
+  document.addEventListener('submit', async e => {
+    const form = e.target; if (!form.matches('form[data-server], form[data-confirm]')) return;
+    if (form.dataset.busy) return e.preventDefault();
+    const bad = form.hasAttribute('data-server') ? [...form.elements].filter(el => el.name && el.type !== 'hidden' && !check(el, form)) : [];
+    if (bad.length) { e.preventDefault(); bad[0].focus(); return notify.toast('Please check the highlighted fields', 'error'); }
+    if (!form.dataset.confirm) return lock(form);
+    e.preventDefault();
+    if (await notify.confirm(form.dataset.confirm, form.dataset.confirmText || '', form.dataset.confirmButton || 'Yes, continue')) { lock(form); form.submit(); }
+  });
+  document.addEventListener('change', e => {
+    const input = e.target.closest('input[type=file][data-autosubmit]'); if (!input?.files[0]) return;
+    if (input.files[0].size > +input.dataset.max) { input.value = ''; return notify.error('File too large', 'Please choose an image of 3 MB or less.'); }
+    input.form.submit();
+  });
+  (BT.init ||= []).push(() => document.querySelectorAll('form[data-locations]').forEach(async form => {
+    const places = await BT.locationSelects(form); places.set(form.dataset.district, form.dataset.area);
+  }));
   document.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target, e.target.form); });
 })();

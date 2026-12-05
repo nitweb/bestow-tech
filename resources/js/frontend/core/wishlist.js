@@ -13,9 +13,8 @@
     },
     clear() { if (user()) save(user().email, []); },
     async askLogin(id) {
-      const v = await notify.choose('Login required', 'Please log in or create an account to save products to your wishlist.', [['login', 'Log in', 'btn-primary'], ['register', 'Create account', 'btn-dark'], ['demo', 'Use demo login (preview)', 'btn-line']]);
-      if (v === 'demo') { if (id) store.set('pendingWish', id); BT.demo.login(); notify.toast(id ? 'Demo login active. Product added to wishlist' : 'Demo login active'); }
-      else if (v) { if (id) store.set('pendingWish', id); location.href = '/' + v; }
+      const v = await notify.choose('Login required', 'Please log in or create an account to save products to your wishlist.', [['login', 'Log in', 'btn-primary'], ['register', 'Create account', 'btn-dark']]);
+      if (v) { if (id) store.set('pendingWish', id); location.href = '/' + v; }
     },
   };
   /* Complete the action the guest started. Silent, so it never replaces an open dialog. */
@@ -25,5 +24,4 @@
   });
   BT.actions.wish = el => w.toggle(el.dataset.id);
   BT.actions.wishLogin = () => w.askLogin();
-  BT.actions.demoLogin = async () => { BT.demo.login(); await notify.success('Demo login active', 'You are signed in as Demo Customer.'); /(login|register|forgot-password)/.test(location.pathname) ? (location.href = '/account') : location.reload(); };
 })();

@@ -18,8 +18,6 @@ it('renders every storefront page', function (string $url) {
     '/search?q=asus', '/offers', '/deals', '/new-arrivals', '/best-sellers', '/campaign',
     '/campaign/campus', '/laptop-finder', '/pc-builder', '/cart', '/checkout', '/order-success',
     '/wishlist', '/compare', '/track-order', '/login', '/register', '/forgot-password',
-    '/account', '/account/profile', '/account/profile/edit', '/account/addresses',
-    '/account/orders', '/account/orders/BTDEMO003', '/account/settings',
 ]);
 
 it('returns the storefront 404 page for unknown records', function (string $url) {

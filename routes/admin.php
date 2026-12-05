@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryZoneController;
@@ -120,6 +121,15 @@ Route::middleware(['auth:admin', 'admin.active'])
         Route::get('{brand}/edit', 'BrandEdit')->name('edit');
         Route::patch('{brand}', 'BrandUpdate')->name('update');
         Route::delete('{brand}', 'BrandDelete')->name('delete');
+    });
+
+    Route::controller(CustomerController::class)
+    ->prefix('customers')
+    ->as('customer.')
+    ->group(function () {
+        Route::get('/', 'CustomerList')->middleware('permission:customers.view')->name('list');
+        Route::get('{customer}', 'CustomerShow')->middleware('permission:customers.view')->name('show');
+        Route::patch('{customer}/status', 'CustomerStatus')->middleware('permission:customers.manage')->name('status');
     });
 
     Route::controller(DeliveryZoneController::class)

@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\Frontend\AccountController;
+use App\Http\Controllers\Frontend\AddressController;
 use App\Http\Controllers\Frontend\CatalogController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ShopController;
-use App\Http\Controllers\ProfileController;
 use App\Support\Storefront;
 use Illuminate\Support\Facades\Route;
 
@@ -59,32 +59,39 @@ Route::controller(ShopController::class)
     Route::get('/order-success/{order?}', 'OrderSuccess')->where('order', '[A-Za-z0-9-]+')->name('order.success');
 });
 
-/* Account screens are still the browser-only preview. Real customer accounts arrive in Phase 5. */
-Route::controller(AccountController::class)
+Route::middleware(['auth:web', 'customer.active'])
 ->prefix('account')
 ->as('frontend.account.')
 ->group(function () {
-    Route::get('/', 'Dashboard')->name('dashboard');
-    Route::get('/profile', 'Profile')->name('profile');
-    Route::get('/profile/edit', 'ProfileEdit')->name('profile.edit');
-    Route::get('/addresses', 'Addresses')->name('addresses');
-    Route::get('/orders', 'Orders')->name('orders');
-    Route::get('/settings', 'Settings')->name('settings');
-    Route::get('/orders/{order}', 'OrderDetail')->where('order', '[A-Za-z0-9-]+')->name('orders.show');
+    Route::controller(AccountController::class)->group(function () {
+        Route::get('/', 'Dashboard')->name('dashboard');
+        Route::delete('/', 'Destroy')->name('destroy');
+        Route::get('/profile', 'Profile')->name('profile');
+        Route::get('/profile/edit', 'ProfileEdit')->name('profile.edit');
+        Route::patch('/profile', 'ProfileUpdate')->name('profile.update');
+        Route::post('/avatar', 'AvatarStore')->name('avatar.store');
+        Route::delete('/avatar', 'AvatarDelete')->name('avatar.delete');
+        Route::get('/orders', 'Orders')->name('orders');
+        Route::get('/orders/{order}', 'OrderDetail')->where('order', '[A-Za-z0-9-]+')->name('orders.show');
+        Route::get('/settings', 'Settings')->name('settings');
+        Route::patch('/settings', 'SettingsUpdate')->name('settings.update');
+    });
+
+    Route::controller(AddressController::class)->prefix('addresses')->group(function () {
+        Route::get('/', 'Index')->name('addresses');
+        Route::post('/', 'Store')->name('addresses.store');
+        Route::patch('/{address}', 'Update')->whereNumber('address')->name('addresses.update');
+        Route::patch('/{address}/default', 'MakeDefault')->whereNumber('address')->name('addresses.default');
+        Route::delete('/{address}', 'Delete')->whereNumber('address')->name('addresses.delete');
+    });
 });
 
 if (app()->environment('local', 'testing')) {
     Route::get('/preview', fn () => Storefront::view('preview'))->name('frontend.preview');
 }
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+/* Addresses used by the framework's auth redirects. */
+Route::get('/dashboard', fn () => redirect()->route('frontend.account.dashboard'))->middleware('auth:web')->name('dashboard');
+Route::get('/profile', fn () => redirect()->route('frontend.account.profile'));
 
 require __DIR__.'/auth.php';

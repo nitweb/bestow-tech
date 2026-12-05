@@ -77,8 +77,6 @@
         return { no, demo: true, at: Date.now() - hours * H, stage, items, subtotal, discount: 0, shipping: z.charge, zone: z.label, total: subtotal + z.charge, payment, customer: { ...demoUser, ...place }, ...extra };
       };
       if (!users().some(u => u.email === demoUser.email)) store.set('users', [...users(), demoUser]);
-      const old = store.get('addresses', []).filter(a => !String(a.address).startsWith('House 00') && !String(a.address).startsWith('Level 0'));
-      store.set('addresses', old.length ? old : [{ id: 1, label: 'Home', name: demoUser.name, phone: demoUser.phone, ...home }, { id: 2, label: 'Office', name: demoUser.name, phone: demoUser.phone, district: 'Gazipur', area: 'Tongi', address: 'Level 0, Sample Tower' }]);
       store.set('orders', [
         order('BTDEMO005', 2, 0, ['Logitech G102'], 'Cash on delivery'),
         order('BTDEMO004', 8, 1, ['Samsung 990 Pro'], 'bKash'),
@@ -95,17 +93,7 @@
     login() { if (!users().some(u => u.email === demoUser.email)) store.set('users', [...users(), demoUser]); signIn(demoUser); },
   };
   BT.mock = {
-    register(d) { if (users().some(u => u.email === d.email)) throw new Error('An account with this email already exists. Try logging in.'); const u = { name: d.name, email: d.email, phone: d.phone }; store.set('users', [...users(), u]); signIn(u); return { user: u }; },
-    login(d) { const u = users().find(u => u.email === d.email); if (!u) throw new Error('No account found for this email. Please register first.'); signIn(u); return { user: u }; },
-    profile(d) {
-      const old = store.get('user', null), u = { name: d.name, email: d.email, phone: d.phone };
-      if (!old) { store.set('previewProfile', u); return { user: u }; } // preview edits never sign a guest in
-      if (old.email !== u.email) { BT.avatar.move(old.email, u.email); const w = store.get('wishlists', {}); w[u.email] = w[old.email] || []; delete w[old.email]; store.set('wishlists', w); }
-      signIn(u); store.set('users', users().map(x => (x.email === old.email ? u : x))); return { user: u };
-    },
-    address(d) { const l = store.get('addresses', []); const a = { ...d, id: +d.id || Date.now() }; const i = l.findIndex(x => x.id === a.id); i < 0 ? l.push(a) : (l[i] = a); store.set('addresses', l); return a; },
     review(d) { const l = store.get('myreviews', []); l.unshift({ product: +d.product, name: d.name, title: d.title, rating: +d.rating, text: d.text, at: Date.now() }); store.set('myreviews', l); return {}; },
-    settings(d) { store.set('prefs', { email: !!d.email_offers, sms: !!d.sms_updates }); return {}; },
     async order(d) {
       const buy = d.mode === 'buy';
       const t = await BT.cart.totals({ mode: d.mode, district: d.district });
