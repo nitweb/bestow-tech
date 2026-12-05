@@ -1,0 +1,46 @@
+@import "tailwindcss" source(none);
+@source "../views/admin";
+@source "../js/admin.js";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php";
+@plugin "@tailwindcss/forms";
+
+@theme {
+    --color-brand-50: #fff7ec;
+    --color-brand-100: #feebcf;
+    --color-brand-500: #f7941e;
+    --color-brand-600: #f26522;
+    --color-brand-700: #a94e0b;
+    --color-accent-600: #ed1c24;
+    --color-ink: #25272b;
+    --color-body: #58585a;
+    --color-mute: #6f7279;
+    --color-line: #ebe8e3;
+    --color-paper: #fbfaf8;
+    --color-sand: #f5f2ed;
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/assets/frontend/fonts/inter-400.woff) format("woff"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/assets/frontend/fonts/inter-600.woff) format("woff"); }
+
+@layer base {
+    body { @apply bg-paper text-sm text-body antialiased; }
+    h1, h2, h3 { @apply font-semibold text-ink; }
+}
+
+@layer components {
+    .card { @apply rounded-2xl border border-line bg-white; }
+    .btn { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600; }
+    .btn-primary { @apply bg-brand-500 text-ink hover:bg-brand-600; }
+    .btn-line { @apply border border-line bg-white text-ink hover:border-brand-500; }
+    .btn-danger { @apply border border-line bg-white text-accent-600 hover:border-accent-600; }
+    .field { @apply w-full rounded-xl border-line bg-white text-sm text-ink focus:border-brand-500 focus:ring-brand-500; }
+    .label { @apply mb-1 block text-xs font-semibold text-ink; }
+    .err { @apply mt-1 block text-xs text-accent-600; }
+    .side-link { @apply flex items-center rounded-xl px-3 py-2.5 font-medium text-ink hover:bg-sand; }
+    .side-link[aria-current] { @apply bg-brand-100; }
+    .table { @apply w-full text-left; }
+    .table th { @apply border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-wide text-mute; }
+    .table td { @apply border-b border-line px-4 py-3 align-middle; }
+    .badge { @apply inline-block rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-ink; }
+}

@@ -8,6 +8,8 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                'resources/css/admin.css',
+                'resources/js/admin.js',
                 'resources/css/frontend.css',
                 'resources/js/frontend/core.js',
                 'resources/js/frontend/pages/account.js',

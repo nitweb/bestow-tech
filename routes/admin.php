@@ -8,6 +8,11 @@ use App\Http\Controllers\Admin\Auth\NewPasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DeliveryZoneController;
+use App\Http\Controllers\Admin\RoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:admin')
@@ -32,7 +37,7 @@ Route::middleware('guest:admin')
         ->name('password.store');
 });
 
-Route::middleware('auth:admin')
+Route::middleware(['auth:admin', 'admin.active'])
 ->prefix('admin')
 ->as('admin.')
 ->group(function () {
@@ -56,4 +61,57 @@ Route::middleware('auth:admin')
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
+});
+
+Route::redirect('/admin', '/admin/dashboard');
+
+Route::middleware(['auth:admin', 'admin.active'])
+->prefix('admin')
+->as('admin.')
+->group(function () {
+    Route::get('dashboard', [DashboardController::class, 'Index'])->name('dashboard');
+
+    Route::controller(AccountController::class)
+    ->prefix('account')
+    ->as('account.')
+    ->group(function () {
+        Route::get('/', 'AccountEdit')->name('edit');
+        Route::patch('/', 'AccountUpdate')->name('update');
+        Route::put('password', 'PasswordUpdate')->name('password');
+    });
+
+    Route::controller(DeliveryZoneController::class)
+    ->middleware('permission:settings.manage')
+    ->prefix('delivery')
+    ->as('delivery.')
+    ->group(function () {
+        Route::get('/', 'ZoneList')->name('list');
+        Route::patch('{zone}', 'ZoneUpdate')->name('update');
+    });
+
+    Route::middleware('super')->group(function () {
+        Route::controller(AdminUserController::class)
+        ->prefix('admins')
+        ->as('admins.')
+        ->group(function () {
+            Route::get('/', 'AdminList')->name('list');
+            Route::get('add', 'AdminAdd')->name('add');
+            Route::post('/', 'AdminStore')->name('store');
+            Route::get('{admin}/edit', 'AdminEdit')->name('edit');
+            Route::patch('{admin}', 'AdminUpdate')->name('update');
+            Route::delete('{admin}', 'AdminDelete')->name('delete');
+        });
+
+        Route::controller(RoleController::class)
+        ->prefix('roles')
+        ->as('roles.')
+        ->group(function () {
+            Route::get('/', 'RoleList')->name('list');
+            Route::get('add', 'RoleAdd')->name('add');
+            Route::post('/', 'RoleStore')->name('store');
+            Route::get('{role}/edit', 'RoleEdit')->name('edit');
+            Route::patch('{role}', 'RoleUpdate')->name('update');
+            Route::delete('{role}', 'RoleDelete')->name('delete');
+        });
+    });
 });
