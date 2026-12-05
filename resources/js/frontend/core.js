@@ -14,5 +14,4 @@ import './components/header';
 import './components/search';
 import './components/floating';
 import './components/forms';
-import './components/preview';
 import './core/app';

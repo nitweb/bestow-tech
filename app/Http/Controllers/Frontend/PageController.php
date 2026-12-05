@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Page;
 use App\Support\Storefront;
 
 class PageController extends Controller
@@ -29,32 +30,32 @@ class PageController extends Controller
 
     public function Faq()
     {
-        return Storefront::view('faq');
+        return $this->builtIn('faq', 'faq');
     } // End Method
 
     public function Privacy()
     {
-        return Storefront::view('privacy');
+        return $this->builtIn('privacy', 'privacy-policy');
     } // End Method
 
     public function Terms()
     {
-        return Storefront::view('terms');
+        return $this->builtIn('terms', 'terms-and-conditions');
     } // End Method
 
     public function Returns()
     {
-        return Storefront::view('returns');
+        return $this->builtIn('returns', 'return-policy');
     } // End Method
 
     public function Warranty()
     {
-        return Storefront::view('warranty');
+        return $this->builtIn('warranty', 'warranty-policy');
     } // End Method
 
     public function Delivery()
     {
-        return Storefront::view('delivery');
+        return $this->builtIn('delivery', 'delivery-information');
     } // End Method
 
     public function Emi()
@@ -65,5 +66,36 @@ class PageController extends Controller
     public function Reviews()
     {
         return Storefront::view('reviews');
+    } // End Method
+
+    public function Custom(string $slug)
+    {
+        $page = Page::where('slug', $slug)->where('is_system', false)->where('is_published', true)->firstOrFail();
+
+        return $this->content('content', $page);
+    } // End Method
+
+    /** The designed page, unless its text or search details were changed in the admin panel. */
+    private function builtIn(string $view, string $slug)
+    {
+        $page = Page::where('slug', $slug)->where('is_system', true)->first();
+
+        if ($page && filled($page->body)) {
+            return $this->content($view === 'faq' ? 'content_faq' : 'content', $page, $view);
+        }
+
+        return Storefront::view($view, array_filter(['title' => $page?->meta_title, 'description' => $page?->meta_description]));
+    } // End Method
+
+    private function content(string $template, Page $page, ?string $design = null)
+    {
+        $scripts = $template === 'content_faq' ? ['pages/misc'] : ['pages/policy'];
+
+        return Storefront::view($template, [
+            'title' => $page->meta_title ?: $page->title,
+            'description' => $page->meta_description ?: ($page->intro ?: $page->title.' - Bestow Tech BD.'),
+            'page' => $design === 'faq' ? 'faq' : '',
+            'scripts' => $scripts,
+        ], [], ['content' => $page]);
     } // End Method
 }

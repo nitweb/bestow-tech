@@ -10,6 +10,9 @@ use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
@@ -158,6 +161,41 @@ Route::middleware(['auth:admin', 'admin.active'])
         Route::get('{coupon}/edit', 'CouponEdit')->name('edit');
         Route::patch('{coupon}', 'CouponUpdate')->name('update');
         Route::delete('{coupon}', 'CouponDelete')->name('delete');
+    });
+
+    Route::controller(BannerController::class)
+    ->middleware('permission:content.manage')
+    ->prefix('banners')
+    ->as('banner.')
+    ->group(function () {
+        Route::get('/', 'BannerList')->name('list');
+        Route::get('add', 'BannerAdd')->name('add');
+        Route::post('/', 'BannerStore')->name('store');
+        Route::get('{banner}/edit', 'BannerEdit')->name('edit');
+        Route::patch('{banner}', 'BannerUpdate')->name('update');
+        Route::delete('{banner}', 'BannerDelete')->name('delete');
+    });
+
+    Route::controller(PageController::class)
+    ->middleware('permission:content.manage')
+    ->prefix('pages')
+    ->as('page.')
+    ->group(function () {
+        Route::get('/', 'PageList')->name('list');
+        Route::get('add', 'PageAdd')->name('add');
+        Route::post('/', 'PageStore')->name('store');
+        Route::get('{page}/edit', 'PageEdit')->name('edit');
+        Route::patch('{page}', 'PageUpdate')->name('update');
+        Route::delete('{page}', 'PageDelete')->name('delete');
+    });
+
+    Route::controller(SettingController::class)
+    ->middleware('permission:settings.manage')
+    ->prefix('settings')
+    ->as('setting.')
+    ->group(function () {
+        Route::get('/', 'SettingEdit')->name('edit');
+        Route::patch('/', 'SettingUpdate')->name('update');
     });
 
     Route::controller(DeliveryZoneController::class)

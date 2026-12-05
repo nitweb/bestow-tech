@@ -17,7 +17,6 @@ export default defineConfig({
                 'resources/js/frontend/pages/misc.js',
                 'resources/js/frontend/pages/pc-builder.js',
                 'resources/js/frontend/pages/policy.js',
-                'resources/js/frontend/pages/preview.js',
                 'resources/js/frontend/pages/product.js',
                 'resources/js/frontend/pages/register.js',
                 'resources/js/frontend/pages/service.js',

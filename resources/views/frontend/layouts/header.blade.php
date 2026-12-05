@@ -1,15 +1,16 @@
+@php($site = \App\Support\Site::all())
 <div class="bg-ink text-[12px] text-white/85 no-print">
   <div class="wrap flex h-9 items-center justify-between gap-4">
-    <p class="flex items-center gap-2 truncate"><svg class="icon !size-3.5 text-brand-500"><use href="#i-phone"/></svg><a href="tel:01309000146" class="hover:text-white">01309000146</a><span class="hidden sm:inline">·</span><a href="tel:01905406450" class="hidden hover:text-white sm:inline">01905406450</a></p>
+    <p class="flex items-center gap-2 truncate"><svg class="icon !size-3.5 text-brand-500"><use href="#i-phone"/></svg><a href="tel:{{ $site['phone_primary'] }}" class="hover:text-white">{{ $site['phone_primary'] }}</a>@if ($site['phone_secondary'])<span class="hidden sm:inline">·</span><a href="tel:{{ $site['phone_secondary'] }}" class="hidden hover:text-white sm:inline">{{ $site['phone_secondary'] }}</a>@endif</p>
     <nav aria-label="Utility" class="hidden items-center gap-5 md:flex"><a class="hover:text-brand-500" href="/stores">Our stores</a><a class="hover:text-brand-500" href="/track-order">Track order</a><a class="hover:text-brand-500" href="/emi-information">EMI</a><a class="hover:text-brand-500" href="/service-center">Service center</a><a class="hover:text-brand-500" href="/faq">Help</a></nav>
-    <a href="/campaign" class="font-semibold text-brand-500 md:hidden">Winter Upgrade Week</a>
+    @if ($site['promo_label'])<a href="{{ $site['promo_link'] ?: '/campaign' }}" class="font-semibold text-brand-500 md:hidden">{{ $site['promo_label'] }}</a>@endif
   </div>
 </div>
 <header class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
   <div class="wrap flex h-16 items-center gap-1 sm:gap-4 lg:h-20">
     <button type="button" class="icon-btn lg:hidden" data-action="drawer" aria-label="Open menu" aria-controls="drawer"><svg class="icon"><use href="#i-menu"/></svg></button>
     <a href="/" class="shrink-0" aria-label="Bestow Tech BD home">
-      <img src="https://bestowtechbd.com/wp-content/uploads/2021/12/BestowTech-Logo.png" data-fallback="/assets/frontend/images/logo/wordmark.svg" data-logo width="80" height="56" alt="Bestow Tech" class="h-11 w-auto min-w-16 object-contain lg:h-14">
+      <img src="{{ $site['logo'] }}" data-fallback="/assets/frontend/images/logo/wordmark.svg" data-logo width="80" height="56" alt="Bestow Tech" class="h-11 w-auto min-w-16 object-contain lg:h-14">
     </a>
     <form action="/search" role="search" class="relative mx-auto hidden w-full max-w-2xl md:block" data-search>
       <label class="sr-only" for="q">Search products</label>

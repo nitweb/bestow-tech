@@ -8,7 +8,6 @@ use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ShopController;
 use App\Http\Controllers\Frontend\ShoppingController;
-use App\Support\Storefront;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(HomeController::class)
@@ -34,6 +33,7 @@ Route::controller(PageController::class)
     Route::get('/delivery-information', 'Delivery')->name('delivery');
     Route::get('/emi-information', 'Emi')->name('emi');
     Route::get('/reviews', 'Reviews')->name('reviews');
+    Route::get('/page/{slug}', 'Custom')->where('slug', '[a-z0-9-]+')->name('page');
 });
 
 Route::controller(ShopController::class)
@@ -105,10 +105,6 @@ Route::controller(OrderController::class)
     Route::post('/track-order/lookup', 'Track')->middleware('throttle:15,1,track')->name('order.track');
     Route::get('/order-success/{order?}', 'Success')->where('order', '[A-Za-z0-9-]+')->name('order.success');
 });
-
-if (app()->environment('local', 'testing')) {
-    Route::get('/preview', fn () => Storefront::view('preview'))->name('frontend.preview');
-}
 
 /* Addresses used by the framework's auth redirects. */
 Route::get('/dashboard', fn () => redirect()->route('frontend.account.dashboard'))->middleware('auth:web')->name('dashboard');

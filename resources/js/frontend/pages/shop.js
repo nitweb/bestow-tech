@@ -2,10 +2,6 @@
 (function () {
   const BT = window.BT, { $, $$, esc, icon, money, store, notify } = BT;
   const P = (BT.pages ||= {});
-  const sample = '<div class="pb-8 text-center"><button type="button" class="btn btn-line" data-action="sampleCart">Preview with sample items</button></div>';
-  const pick = async names => { const c = await BT.api.catalog(); return names.map(n => c.products.find(p => p.name.startsWith(n)).id); };
-  BT.actions.sampleCart = async () => { for (const id of await pick(['Asus TUF Gaming A15', 'Logitech G102'])) await BT.cart.add(id, 1, true); notify.toast('Sample items added to cart'); };
-  BT.actions.sampleCompare = async () => { store.set('compare', await pick(['Asus TUF Gaming A15', 'Lenovo LOQ', 'MSI Katana'])); notify.toast('Sample comparison loaded'); };
   /* Shared coupon box (cart page and cart checkout). Not a <form>, so it can sit inside the order form. */
   const couponBox = (root, redraw) => {
     const input = $('input', root), btn = $('[data-apply]', root);
@@ -31,7 +27,7 @@
       $('[data-summary]').innerHTML = BT.cart.summary(t); showCoupon(t);
     };
     showCoupon = couponBox($('[data-couponbox]'), draw);
-    $('[data-cart-empty]').innerHTML = BT.cart.empty() + sample;
+    $('[data-cart-empty]').innerHTML = BT.cart.empty();
     BT.actions.clearCart = async () => { if (await notify.confirm('Empty your cart?', 'All items will be removed.', 'Empty cart')) { store.set('cart', []); store.set('coupon', null); notify.toast('Cart cleared', 'info'); } };
     document.addEventListener('bt:change', e => ['cart', 'coupon'].includes(e.detail) && draw()); await draw();
   };
@@ -56,7 +52,7 @@
       $('[data-couponbox]').remove(); $('[data-buybar]').hidden = false; $('[data-title]').textContent = 'Buy Now Checkout'; $('[data-ordertitle]').textContent = 'Your item';
       BT.actions.buyStep = async el => { const one = store.get('buynow', null); if (!one) return; const p = await BT.api.product(one.id), max = p.stock < 0 ? 2 : p.stock, q = one.qty + +el.dataset.step; if (q > max) return notify.toast(`Only ${max} available`, 'warning'); if (q > 0) { store.set('buynow', { ...one, qty: q }); draw(); } };
     } else showCoupon = couponBox($('[data-couponbox]'), () => draw());
-    $('[data-cart-empty]').innerHTML = buy ? BT.cart.empty('No item selected', 'Choose “Buy now” on a product page to check out a single item.') : BT.cart.empty() + sample;
+    $('[data-cart-empty]').innerHTML = buy ? BT.cart.empty('No item selected', 'Choose “Buy now” on a product page to check out a single item.') : BT.cart.empty();
     const places = await BT.locationSelects(form, draw);
     const u = store.get('user', null), a = u && store.get('addresses', [])[0];
     const fill = o => Object.entries(o).forEach(([k, v]) => form.elements[k] && v && (form.elements[k].value = v));
@@ -91,7 +87,6 @@
     const draw = async () => {
       const guest = !store.get('user', null), l = await BT.api.byIds(BT.wishlist.get());
       $('[data-guest]').hidden = !guest; $('[data-grid]').innerHTML = l.map(BT.card).join(''); $('[data-empty]').hidden = guest || !!l.length; $('[data-tools]').hidden = !l.length;
-      if (guest) $('[data-sample]').innerHTML = (await BT.api.byIds(await pick(['Asus Zenbook', 'Sony WH-CH720N', 'MSI G274F', 'Apple Watch']))).map(BT.card).join('');
     };
     BT.actions.wishAll = async () => { let n = 0; for (const id of BT.wishlist.get()) n += +(await BT.cart.add(id, 1, true)); notify.toast(n ? `${n} item(s) added to cart` : 'Nothing could be added', n ? 'success' : 'warning'); };
     BT.actions.wishClear = async () => { if (await notify.confirm('Clear your wishlist?', 'All saved products will be removed.', 'Clear')) { BT.wishlist.clear(); notify.toast('Wishlist cleared', 'info'); } };

@@ -1,8 +1,22 @@
 <?php
 
-/* Default <head> data and page scripts per storefront page. Moves to the CMS in Phase 8. */
+/* Default <head> data and page scripts per storefront page. Policy and custom pages can override these in the admin panel. */
 return [
     'pages' => [
+        'content' => [
+            'title' => 'Page',
+            'description' => 'Bestow Tech BD',
+            'page' => '',
+            'scripts' => [],
+            'robots' => 'index, follow',
+        ],
+        'content_faq' => [
+            'title' => 'Page',
+            'description' => 'Bestow Tech BD',
+            'page' => '',
+            'scripts' => [],
+            'robots' => 'index, follow',
+        ],
         'reset_password' => [
             'title' => 'Set a New Password',
             'description' => 'Set a new password for your Bestow Tech BD account.',
@@ -219,13 +233,6 @@ return [
             'page' => 'builder',
             'scripts' => ['components/share', 'pages/pc-builder'],
             'robots' => 'index, follow',
-        ],
-        'preview' => [
-            'title' => 'Preview Map',
-            'description' => 'Preview Map - Bestow Tech BD, Agargaon, Dhaka.',
-            'page' => 'preview',
-            'scripts' => ['pages/shop', 'pages/preview'],
-            'robots' => 'noindex, follow',
         ],
         'privacy' => [
             'title' => 'Privacy Policy',

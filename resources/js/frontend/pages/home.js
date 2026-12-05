@@ -15,7 +15,8 @@
     const slides = $$('[data-slide]'), dots = $$('[data-action=slide]'); let i = 0, timer;
     const go = n => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => (s.hidden = k !== i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
     const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(i + 1), 6500); };
-    BT.actions.slide = el => { go(+el.dataset.n); play(); }; const hero = $('[data-hero]'); hero.onmouseenter = hero.onfocusin = () => clearInterval(timer); hero.onmouseleave = play; go(0); play();
+    const hero = $('[data-hero]');
+    if (hero) { BT.actions.slide = el => { go(+el.dataset.n); play(); }; hero.onmouseenter = hero.onfocusin = () => clearInterval(timer); hero.onmouseleave = play; go(0); play(); }
     BT.countdown($('[data-countdown]'));
   };
 })();
