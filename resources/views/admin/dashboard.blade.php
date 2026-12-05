@@ -7,7 +7,7 @@
 <title>@yield('admin_title', 'Admin') | Bestow Tech BD Admin</title>
 <link rel="icon" href="/assets/frontend/images/icons/favicon.svg" type="image/svg+xml">
 @vite(['resources/css/admin.css', 'resources/js/admin.js'])
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
 </head>
 <body>
 <div class="min-h-screen lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">

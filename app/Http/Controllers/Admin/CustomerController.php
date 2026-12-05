@@ -24,10 +24,18 @@ class CustomerController extends Controller
         return view('admin.backend.customers.customers_show', ['customer' => $customer->load(['addresses.district', 'addresses.area'])]);
     } // End Method
 
-    public function CustomerStatus(User $customer)
+    public function CustomerStatus(Request $request, User $customer)
     {
-        $customer->forceFill(['is_active' => ! $customer->is_active, 'remember_token' => null])->save();
+        // The wanted state is sent explicitly, so a double click or a stale tab cannot flip it back.
+        $request->validate(['is_active' => ['required', 'boolean']]);
+        $active = $request->boolean('is_active');
 
-        return back()->with('success', $customer->is_active ? 'Customer account enabled.' : 'Customer account disabled.');
+        $customer->forceFill(['is_active' => $active] + ($active ? [] : ['remember_token' => null]))->save();
+
+        $message = $active ? 'Customer account enabled.' : 'Customer account disabled.';
+
+        return $request->expectsJson()
+            ? response()->json(['is_active' => $active, 'message' => $message])
+            : back()->with('success', $message);
     } // End Method
 }

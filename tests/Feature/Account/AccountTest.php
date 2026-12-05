@@ -126,8 +126,8 @@ it('lets permitted admins view and disable customers', function () {
     $this->actingAs($make('order-manager'), 'admin');
     $this->get('/admin/customers')->assertOk()->assertSee($customer->email);
     $this->get("/admin/customers/{$customer->id}")->assertOk();
-    $this->patch("/admin/customers/{$customer->id}/status")->assertForbidden();
+    $this->patch("/admin/customers/{$customer->id}/status", ['is_active' => 0])->assertForbidden();
 
-    $this->actingAs($make('super-admin'), 'admin')->patch("/admin/customers/{$customer->id}/status");
+    $this->actingAs($make('super-admin'), 'admin')->patch("/admin/customers/{$customer->id}/status", ['is_active' => 0]);
     expect($customer->refresh()->is_active)->toBeFalse();
 });

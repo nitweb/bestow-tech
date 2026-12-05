@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureAdminIsActive;
 use App\Http\Middleware\EnsureCustomerIsActive;
 use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Middleware\UseSeparateAdminSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prependToGroup('web', UseSeparateAdminSession::class);
+        // A customer disabled during an open session is signed out on their next request, on any page.
+        $middleware->appendToGroup('web', EnsureCustomerIsActive::class);
+
         $middleware->alias([
             'auth' => Authenticate::class,
             'guest' => RedirectIfAuthenticated::class,

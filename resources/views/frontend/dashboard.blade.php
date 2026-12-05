@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/frontend/images/icons/favicon.svg" type="image/svg+xml">
 @vite(array_merge(['resources/css/frontend.css', 'resources/js/frontend/core.js'], array_map(fn ($script) => "resources/js/frontend/{$script}.js", $seo['scripts'])))
 @stack('styles')
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
 </head>
 <body data-user="{{ json_encode(\App\Support\Storefront::customer()) }}" data-page="{{ $seo['page'] }}" data-route="{{ json_encode((object) ($routeParams ?? [])) }}" data-preview="{{ app()->environment('local') ? '1' : '0' }}">
 @include('frontend.layouts.icons')

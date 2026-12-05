@@ -16,7 +16,11 @@ class EnsureCustomerIsActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->withErrors(['email' => 'This account has been disabled. Please contact us.']);
+            $message = 'Your account has been disabled. Please contact us.';
+
+            return $request->expectsJson()
+                ? response()->json(['message' => $message], 403)
+                : redirect()->route('login')->withErrors(['email' => $message]);
         }
 
         return $next($request);
