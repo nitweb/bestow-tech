@@ -8,14 +8,21 @@
 <meta name="robots" content="{{ $seo['robots'] }}">
 <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}">
 <meta property="og:site_name" content="Bestow Tech BD">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="{{ $seo['type'] ?? 'website' }}">
 <meta property="og:title" content="{{ $seo['title'] }} | Bestow Tech BD">
 <meta property="og:description" content="{{ $seo['description'] }}">
 <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}">
-@isset($seo['image'])
-<meta property="og:image" content="{{ url($seo['image']) }}">
-@endisset
+@if ($shareImage = ($seo['image'] ?? \App\Support\Site::get('logo')))
+<meta property="og:image" content="{{ url($shareImage) }}">
+@endif
 <meta name="twitter:card" content="{{ isset($seo['image']) ? 'summary_large_image' : 'summary' }}">
+@if ($verification = \App\Support\Site::get('google_verification'))
+<meta name="google-site-verification" content="{{ $verification }}">
+@endif
+@if (! empty($seo['schema']))
+<script type="application/ld+json">{!! \App\Support\Seo::json($seo['schema']) !!}</script>
+@endif
 <meta name="theme-color" content="#f7941e">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">

@@ -26,6 +26,11 @@ return [
             'footer_about' => ['Footer introduction', 'textarea', 'Computers, components, software and gadgets from our Agargaon showrooms, delivered across Bangladesh.'],
             'footer_note' => ['Footer note (optional)', 'text', ''],
         ],
+        'Search engines' => [
+            'home_title' => ['Home page search title (optional)', 'text', ''],
+            'home_description' => ['Home page search description (optional)', 'textarea', ''],
+            'google_verification' => ['Google Search Console verification code (optional)', 'text', ''],
+        ],
         'Social media' => [
             'facebook_url' => ['Facebook page address', 'url', ''],
             'youtube_url' => ['YouTube channel address', 'url', ''],

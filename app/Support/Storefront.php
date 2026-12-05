@@ -46,8 +46,24 @@ class Storefront
         $view = $page === 'home' ? 'frontend.index' : "frontend.pages.{$page}";
         $defaults = config('storefront.pages.'.($page === 'home' ? 'index' : $page));
 
+        $seo = array_merge($defaults, $seo);
+
+        if ($page === 'home') {
+            $seo['title'] = Site::get('home_title') ?: $seo['title'];
+            $seo['description'] = Site::get('home_description') ?: $seo['description'];
+            $seo['schema'] = Seo::shop();
+        }
+
+        // Page 2 onwards of a listing is its own page, not a copy of the first.
+        $number = (int) request()->query('page', 1);
+
+        if ($defaults['page'] === 'listing' && $number > 1) {
+            $seo['title'] .= " (Page {$number})";
+            $seo['canonical'] = url()->current().'?page='.$number;
+        }
+
         return view($view, array_merge($data, [
-            'seo' => array_merge($defaults, $seo),
+            'seo' => $seo,
             'routeParams' => $routeParams,
         ]));
     }

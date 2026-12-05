@@ -7,6 +7,7 @@ use App\Http\Controllers\Frontend\EnquiryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController;
+use App\Http\Controllers\Frontend\SeoController;
 use App\Http\Controllers\Frontend\ShopController;
 use App\Http\Controllers\Frontend\ShoppingController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,9 @@ Route::controller(HomeController::class)
 });
 
 Route::get('/catalog.json', [CatalogController::class, 'Feed'])->name('frontend.catalog');
+
+Route::get('/sitemap.xml', [SeoController::class, 'Sitemap'])->name('frontend.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'Robots'])->name('frontend.robots');
 
 Route::controller(PageController::class)
 ->as('frontend.')

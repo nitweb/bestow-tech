@@ -75,7 +75,7 @@ return [
         ],
         'best_sellers' => [
             'title' => 'Best Sellers',
-            'description' => 'Best Sellers at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'The most popular computers, components and gadgets at Bestow Tech BD.',
             'page' => 'listing',
             'scripts' => ['pages/listing'],
             'robots' => 'index, follow',
@@ -89,7 +89,7 @@ return [
         ],
         'brands' => [
             'title' => 'Brand Directory',
-            'description' => 'Brand Directory at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Browse computer and electronics brands available at Bestow Tech BD in Dhaka.',
             'page' => 'brands',
             'scripts' => ['pages/misc'],
             'robots' => 'index, follow',
@@ -110,7 +110,7 @@ return [
         ],
         'categories' => [
             'title' => 'All Categories',
-            'description' => 'All Categories at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Browse every computer and electronics category at Bestow Tech BD, from laptops and components to networking and office equipment.',
             'page' => 'categories',
             'scripts' => ['pages/misc'],
             'robots' => 'index, follow',
@@ -152,7 +152,7 @@ return [
         ],
         'deals' => [
             'title' => 'All Discounted Products',
-            'description' => 'All Discounted Products at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Discounted laptops, components and accessories at Bestow Tech BD in Dhaka.',
             'page' => 'listing',
             'scripts' => ['pages/listing'],
             'robots' => 'index, follow',
@@ -187,14 +187,14 @@ return [
         ],
         'index' => [
             'title' => 'Computer, Laptop and Gadget Shop in Bangladesh',
-            'description' => 'Computer, Laptop and Gadget Shop in Bangladesh at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Shop laptops, desktops, components, monitors and gadgets at Bestow Tech BD in Agargaon, Dhaka, with delivery across Bangladesh.',
             'page' => 'home',
             'scripts' => ['components/countdown', 'pages/home'],
             'robots' => 'index, follow',
         ],
         'laptop_finder' => [
             'title' => 'Laptop Finder',
-            'description' => 'Laptop Finder at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Answer a few questions to find a laptop that suits your work and budget at Bestow Tech BD.',
             'page' => 'finder',
             'scripts' => ['pages/misc'],
             'robots' => 'index, follow',
@@ -208,7 +208,7 @@ return [
         ],
         'new_arrivals' => [
             'title' => 'New Arrivals',
-            'description' => 'New Arrivals at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'The latest computers, components and gadgets added at Bestow Tech BD.',
             'page' => 'listing',
             'scripts' => ['pages/listing'],
             'robots' => 'index, follow',
@@ -229,7 +229,7 @@ return [
         ],
         'pc_builder' => [
             'title' => 'PC Builder',
-            'description' => 'PC Builder at Bestow Tech BD, computer and electronics shop in Dhaka.',
+            'description' => 'Choose compatible parts and plan your own desktop PC with the Bestow Tech BD PC Builder.',
             'page' => 'builder',
             'scripts' => ['components/share', 'pages/pc-builder'],
             'robots' => 'index, follow',
@@ -267,7 +267,7 @@ return [
             'description' => 'Customer Reviews at Bestow Tech BD, computer and electronics shop in Dhaka.',
             'page' => 'reviews',
             'scripts' => ['pages/misc'],
-            'robots' => 'index, follow',
+            'robots' => 'noindex, follow',
         ],
         'search' => [
             'title' => 'Search',

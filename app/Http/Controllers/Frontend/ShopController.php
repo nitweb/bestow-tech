@@ -7,6 +7,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
+use App\Support\Seo;
 use App\Support\Storefront;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -59,7 +60,7 @@ class ShopController extends Controller
         $campaign ??= 'winter';
         abort_unless(isset($titles[$campaign]), 404);
 
-        return Storefront::view('campaign', ['title' => $titles[$campaign]], ['id' => $campaign]);
+        return Storefront::view('campaign', ['title' => $titles[$campaign], 'canonical' => route('frontend.campaign', $campaign)], ['id' => $campaign]);
     } // End Method
 
     public function Categories()
@@ -132,6 +133,7 @@ class ShopController extends Controller
         return Storefront::view('category', [
             'title' => $record->meta_title ?: $record->name,
             'description' => $record->meta_description ?: "{$record->name} at Bestow Tech BD, computer and electronics shop in Dhaka.",
+            'schema' => [Seo::breadcrumbs(Seo::categoryTrail($record))],
         ], $params, ['heading' => $record->name, 'products' => $this->page($query)]);
     } // End Method
 
@@ -143,6 +145,7 @@ class ShopController extends Controller
         return Storefront::view('brand', [
             'title' => $record->meta_title ?: "{$record->name} Products",
             'description' => $record->meta_description ?: "{$record->name} products at Bestow Tech BD, computer and electronics shop in Dhaka.",
+            'schema' => [Seo::breadcrumbs(['Brands' => route('frontend.brands'), $record->name => route('frontend.brand', $record->slug)])],
         ], ['brand' => $name], ['heading' => $record->name, 'products' => $this->page($this->listing()->where('brand_id', $record->id))]);
     } // End Method
 
@@ -161,9 +164,12 @@ class ShopController extends Controller
 
         $summary = collect($record->specs())->map(fn ($value, $label) => "{$label}: {$value}")->implode(', ');
 
+        $description = $record->meta_description ?: Str::limit("{$record->name} at Bestow Tech BD. {$summary}", 155);
+
         return Storefront::view('product', [
             'title' => $record->meta_title ?: $record->name,
-            'description' => $record->meta_description ?: Str::limit("{$record->name} at Bestow Tech BD. {$summary}", 155),
+            'description' => $description,
+            'schema' => Seo::product($record, $description),
             'image' => $record->mainImage(),
             'type' => 'product',
         ], ['id' => $record->slug], ['product' => $record]);
