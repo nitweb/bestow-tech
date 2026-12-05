@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\Area;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Enquiry;
 use App\Models\Product;
 use App\Models\District;
 use App\Models\Order;
@@ -35,6 +36,7 @@ class DashboardController extends Controller
                 'Admin accounts' => Admin::count(),
                 'Districts' => District::count(),
                 'Delivery areas' => Area::count(),
+                ...($admin->hasPermission('enquiries.manage') ? ['New messages' => Enquiry::open()->count()] : []),
             ],
         ]);
     } // End Method

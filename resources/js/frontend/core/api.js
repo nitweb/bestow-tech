@@ -106,6 +106,9 @@
       if (buy) store.set('buynow', null); else { store.set('cart', []); store.set('coupon', null); }
       return o;
     },
+    contact(d) { return http('/enquiries/contact', { method: 'POST', body: JSON.stringify(d) }); },
+    complaint(d) { return http('/enquiries/complaint', { method: 'POST', body: JSON.stringify(d) }); },
+    newsletter(d) { return http('/enquiries/newsletter', { method: 'POST', body: JSON.stringify(d) }); },
     track(d) { return http('/track-order/lookup', { method: 'POST', body: JSON.stringify({ order: d.order, contact: d.contact }) }); },
   };
 })();

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Frontend\AccountController;
 use App\Http\Controllers\Frontend\AddressController;
 use App\Http\Controllers\Frontend\CatalogController;
+use App\Http\Controllers\Frontend\EnquiryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController;
@@ -97,6 +98,11 @@ Route::controller(ShoppingController::class)
         Route::post('/shop/lists/merge', 'ListsMerge')->name('lists.merge');
     });
 });
+
+Route::post('/enquiries/{type}', [EnquiryController::class, 'Store'])
+    ->whereIn('type', ['contact', 'complaint', 'newsletter'])
+    ->middleware('throttle:6,1,enquiries')
+    ->name('frontend.enquiry.store');
 
 Route::controller(OrderController::class)
 ->as('frontend.')

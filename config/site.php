@@ -11,6 +11,8 @@ return [
             'phone_primary' => ['Main phone', 'text', env('SITE_PHONE', '01309000146')],
             'phone_secondary' => ['Second phone', 'text', env('SITE_PHONE_ALT', '01905406450')],
             'email' => ['Contact email', 'email', env('SITE_EMAIL', 'info@bestowtechbd.com')],
+            'hours_open' => ['Opening hours', 'text', 'Mon–Sat: 11 AM – 8 PM'],
+            'hours_closed' => ['Closed day', 'text', 'Sunday: Closed'],
         ],
         'Branches' => [
             'branch1_name' => ['First branch name', 'text', 'Principal Branch'],

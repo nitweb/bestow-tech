@@ -10,7 +10,7 @@ class PageController extends Controller
 {
     public function About()
     {
-        return Storefront::view('about');
+        return $this->builtIn('about', 'about-us');
     } // End Method
 
     public function Contact()
@@ -60,7 +60,7 @@ class PageController extends Controller
 
     public function Emi()
     {
-        return Storefront::view('emi');
+        return $this->builtIn('emi', 'emi-information');
     } // End Method
 
     public function Reviews()

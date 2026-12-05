@@ -8,7 +8,7 @@
     if (/store|address|where|shop/.test(t)) return 'We are in Agargaon, Dhaka. See <a class="link" href="/stores">both branches</a>.';
     if (/warranty|return/.test(t)) return 'Details are in our <a class="link" href="/warranty-policy">warranty</a> and <a class="link" href="/return-policy">return</a> policies.';
     if (/price|offer|discount|emi/.test(t)) return 'Current deals are on the <a class="link" href="/offers">Offers</a> page.';
-    return 'This is a demo assistant. For a person, call <a class="link" href="tel:01309000146">01309000146</a> or use the <a class="link" href="/contact-us">contact form</a>.';
+    return 'This is an automated assistant. For a person, call <a class="link" href="' + (document.querySelector('a[href^="tel:"]')?.getAttribute('href') || '/contact-us') + '">' + BT.esc(document.querySelector('a[href^="tel:"]')?.textContent.trim() || 'our shop') + '</a> or use the <a class="link" href="/contact-us">contact form</a>.';
   } };
   BT.init.push(() => {
     const top = $('[data-top]'); let tick = false;

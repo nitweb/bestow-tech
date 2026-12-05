@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryZoneController;
@@ -196,6 +197,17 @@ Route::middleware(['auth:admin', 'admin.active'])
     ->group(function () {
         Route::get('/', 'SettingEdit')->name('edit');
         Route::patch('/', 'SettingUpdate')->name('update');
+    });
+
+    Route::controller(EnquiryController::class)
+    ->middleware('permission:enquiries.manage')
+    ->prefix('messages')
+    ->as('enquiry.')
+    ->group(function () {
+        Route::get('/', 'EnquiryList')->name('list');
+        Route::get('{enquiry}', 'EnquiryShow')->name('show');
+        Route::patch('{enquiry}', 'EnquiryHandle')->name('handle');
+        Route::delete('{enquiry}', 'EnquiryDelete')->name('delete');
     });
 
     Route::controller(DeliveryZoneController::class)
