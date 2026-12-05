@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Coupon;
 use App\Models\District;
 
 /**
@@ -31,15 +32,10 @@ class CartPricing
             $saved += max(0, ($product->old_price ?? 0) - $product->price) * $qty;
         }
 
-        // Preview coupons from configuration until coupon management arrives with checkout.
         $code = $coupon ? mb_strtoupper(trim($coupon)) : null;
-        $rule = $code ? config("storefront.demo_coupons.{$code}") : null;
-        $discount = 0;
-
-        if ($rule && $subtotal >= $rule['min']) {
-            $discount = $rule['type'] === 'flat' ? $rule['value'] : min($rule['max'], (int) round($subtotal * $rule['value'] / 100));
-            $discount = min($discount, $subtotal);
-        }
+        $rule = $code ? Coupon::where('code', $code)->first() : null;
+        $rule = $rule?->isUsable() ? $rule : null;
+        $discount = $rule?->discountFor($subtotal) ?? 0;
 
         $zone = $lines && $district ? District::with('zone')->where('name', $district)->first()?->zone : null;
 
@@ -50,6 +46,7 @@ class CartPricing
             'discount' => $discount,
             'code' => $discount ? $code : null,
             'pending' => $rule && ! $discount ? $code : null,
+            'minimum' => $rule && ! $discount ? $rule->min_spend : null,
             'zone' => $zone ? ['key' => $zone->slug, 'label' => $zone->name, 'charge' => $zone->charge] : null,
             'shipping' => $zone?->charge,
             'total' => $subtotal - $discount + ($zone?->charge ?? 0),

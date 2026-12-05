@@ -62,11 +62,6 @@ class ShopController extends Controller
         return Storefront::view('campaign', ['title' => $titles[$campaign]], ['id' => $campaign]);
     } // End Method
 
-    public function OrderSuccess(?string $order = null)
-    {
-        return Storefront::view('order_success', [], array_filter(['no' => $order]));
-    } // End Method
-
     public function Categories()
     {
         return Storefront::view('categories', [], [], [

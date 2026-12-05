@@ -15,7 +15,10 @@ class AccountController extends Controller
 {
     public function Dashboard(Request $request)
     {
-        return $this->screen('account', $request, ['addressCount' => $request->user()->addresses()->count()]);
+        return $this->screen('account', $request, [
+            'addressCount' => $request->user()->addresses()->count(),
+            'orders' => $request->user()->orders()->with('items')->take(3)->get(),
+        ]);
     } // End Method
 
     public function Profile(Request $request)
@@ -71,13 +74,13 @@ class AccountController extends Controller
 
     public function Orders(Request $request)
     {
-        return $this->screen('account_orders', $request);
+        return $this->screen('account_orders', $request, ['orders' => $request->user()->orders()->with('items')->paginate(15)]);
     } // End Method
 
-    public function OrderDetail(string $order)
+    public function OrderDetail(Request $request, string $order)
     {
-        // Saved order history arrives with checkout (Phase 7). Until then, demo orders are tracked per browser.
-        return redirect()->route('frontend.track_order', ['order' => $order]);
+        // Looked up through the customer, so another person's order number is simply not found.
+        return $this->screen('account_order', $request, ['order' => $request->user()->orders()->with('items')->where('number', $order)->firstOrFail()]);
     } // End Method
 
     public function Settings(Request $request)

@@ -1,3 +1,5 @@
+document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
 // Mobile sidebar.
 const sidebar = document.querySelector('[data-sidebar]');
 const toggle = document.querySelector('[data-sidebar-toggle]');

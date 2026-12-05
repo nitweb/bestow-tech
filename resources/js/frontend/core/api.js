@@ -96,16 +96,16 @@
   };
   BT.mock = {
     review(d) { const l = store.get('myreviews', []); l.unshift({ product: +d.product, name: d.name, title: d.title, rating: +d.rating, text: d.text, at: Date.now() }); store.set('myreviews', l); return {}; },
+    /* The server prices the order again and refuses it if the total shown here is out of date. */
     async order(d) {
       const buy = d.mode === 'buy';
       const t = await BT.cart.totals({ mode: d.mode, district: d.district });
       if (!t.lines.length) throw new Error(buy ? 'This item is no longer selected. Please start again from the product page.' : 'Your cart is empty.');
-      const places = await api.locations();
-      if (!places[d.district]?.includes(d.area)) throw new Error('Please choose a valid district and area / thana.');
-      const o = { no: 'BT' + Date.now().toString().slice(-8), at: Date.now(), stage: 0, items: t.lines.map(l => ({ id: l.p.id, name: l.p.name, price: l.p.price, qty: l.qty, img: l.p.images[0] })), subtotal: t.subtotal, discount: t.discount, coupon: t.code, shipping: t.shipping, zone: t.zone.label, total: t.total, customer: { name: d.name, phone: d.phone, email: d.email, district: d.district, area: d.area, address: d.address }, note: d.note || '', payment: d.payment, source: buy ? 'buy-now' : 'cart' };
-      store.set('orders', [o, ...store.get('orders', [])]);
+      const o = await http('/orders', { method: 'POST', body: JSON.stringify({ ...d, items: t.lines.map(l => ({ id: l.p.id, qty: l.qty })), coupon: t.code, total: BT.shownTotal ?? t.total }) });
+      catalog = null;
       if (buy) store.set('buynow', null); else { store.set('cart', []); store.set('coupon', null); }
       return o;
     },
+    track(d) { return http('/track-order/lookup', { method: 'POST', body: JSON.stringify({ order: d.order, contact: d.contact }) }); },
   };
 })();

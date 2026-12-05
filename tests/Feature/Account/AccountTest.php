@@ -30,7 +30,7 @@ it('shows every account page to a signed-in customer', function () {
         $this->get($url)->assertOk()->assertSee('Karim Uddin');
     }
 
-    $this->get('/account/orders/BT123')->assertRedirect(route('frontend.track_order', ['order' => 'BT123']));
+    $this->get('/account/orders/BT123')->assertNotFound();
 });
 
 it('requires a valid mobile number and the terms to register', function () {

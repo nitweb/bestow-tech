@@ -22,9 +22,10 @@
       return { ...q, lines };
     },
     async coupon(code) {
-      code = code.trim().toUpperCase(); const c = (await BT.api.catalog()).coupons[code], t = await cart.totals();
-      if (!c) throw new Error('That coupon code is not valid.');
-      if (t.subtotal < c.min) throw new Error(`Spend at least ${BT.money(c.min)} to use ${code}.`);
+      code = code.trim().toUpperCase();
+      const q = await BT.api.quote({ items: get().map(i => ({ id: i.id, qty: i.qty })), coupon: code });
+      if (q.pending) throw new Error(`Spend at least ${BT.money(q.minimum)} to use ${code}.`);
+      if (!q.code) throw new Error('That coupon code is not valid.');
       store.set('coupon', code);
     },
     summary(t, extra = '') {

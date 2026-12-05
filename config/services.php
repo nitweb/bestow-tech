@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // SMS_DRIVER=log only writes to the log. Set "http" and the other values once a provider is chosen.
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+        'url' => env('SMS_API_URL'),
+        'key' => env('SMS_API_KEY'),
+        'sender' => env('SMS_SENDER_ID'),
+    ],
+
 ];

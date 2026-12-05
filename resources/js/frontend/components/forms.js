@@ -22,7 +22,7 @@
       newsletter: { ok: ['You are subscribed', 'Watch your inbox for offers and new arrivals.'] },
       complaint: { ok: ['Request received', 'Our service team will contact you about it.'] },
       review: { ok: ['Review submitted', 'Thank you for sharing your experience.'], fail: 'Review not submitted' },
-      order: { ok: ['Order placed successfully', 'Demo order: no payment is taken.'], then: o => (location.href = '/order-success/' + o.no) },
+      order: { ok: ['Order placed successfully', 'We will contact you to confirm it.'], then: o => (location.href = '/order-success/' + o.no) },
     },
   };
   document.addEventListener('submit', async e => {

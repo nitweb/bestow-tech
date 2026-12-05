@@ -47,8 +47,6 @@ class CatalogFeed
             'brands' => Brand::active()->orderBy('name')->get()
                 ->map(fn (Brand $b) => array_filter(['name' => $this->clean($b->name), 'slug' => $b->slug, 'logo' => $b->logo]))->values()->all(),
             'products' => $products->map(fn (Product $p) => $this->product($p))->all(),
-            // Preview coupons only. Real coupons arrive with checkout in Phase 7.
-            'coupons' => (object) config('storefront.demo_coupons', []),
         ];
     }
 

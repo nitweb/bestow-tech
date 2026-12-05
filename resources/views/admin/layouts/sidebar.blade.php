@@ -3,7 +3,7 @@
     <a href="{{ route('admin.dashboard') }}" class="mb-6 block px-2"><img src="/assets/frontend/images/logo/wordmark.svg" width="170" height="40" alt="Bestow Tech"></a>
     <nav aria-label="Admin" class="grid gap-1">
         <a class="side-link" href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Dashboard</a>
-        @foreach (['product' => ['products.manage', 'Products'], 'category' => ['categories.manage', 'Categories'], 'brand' => ['brands.manage', 'Brands'], 'customer' => ['customers.view', 'Customers']] as $module => [$permission, $label])
+        @foreach (['order' => ['orders.manage', 'Orders'], 'coupon' => ['marketing.manage', 'Coupons'], 'product' => ['products.manage', 'Products'], 'category' => ['categories.manage', 'Categories'], 'brand' => ['brands.manage', 'Brands'], 'customer' => ['customers.view', 'Customers']] as $module => [$permission, $label])
             @if ($me->hasPermission($permission))
                 <a class="side-link" href="{{ route("admin.{$module}.list") }}" @if(request()->routeIs("admin.{$module}.*")) aria-current="page" @endif>{{ $label }}</a>
             @endif

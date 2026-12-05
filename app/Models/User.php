@@ -43,6 +43,11 @@ class User extends Authenticatable
         return $this->hasMany(Address::class)->orderByDesc('is_default')->orderBy('id');
     }
 
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class)->latest('id');
+    }
+
     public function avatarUrl(): ?string
     {
         return $this->avatar ? "/storage/{$this->avatar}" : null;

@@ -15,7 +15,7 @@
     stage: o => (o.cancelled ? -1 : Math.max(0, Math.min(ORDER_STEPS.length - 1, o.stage ?? 0))),
     status: o => (o.cancelled ? 'Cancelled' : ORDER_STEPS[BT.orders.stage(o)].label),
     badge: o => (o.cancelled ? 'badge-no' : BT.orders.stage(o) === ORDER_STEPS.length - 1 ? 'badge-ok' : 'badge-warn'),
-    payment: o => (o.cancelled ? 'Not charged' : o.paymentStatus === 'Paid' || BT.orders.stage(o) === ORDER_STEPS.length - 1 ? 'Paid' : o.payment === 'Cash on delivery' ? 'Due on delivery' : 'Pending verification'),
+    payment: o => o.paymentLabel || (o.cancelled ? 'Not charged' : o.paymentStatus === 'Paid' || BT.orders.stage(o) === ORDER_STEPS.length - 1 ? 'Paid' : o.payment === 'Cash on delivery' ? 'Due on delivery' : 'Pending verification'),
     canCancel: o => !o.cancelled && BT.orders.stage(o) < 2,
   };
   BT.delivery = {

@@ -10,7 +10,6 @@
     document.querySelectorAll('[data-count-text="wishlist"]').forEach(e => (e.textContent = BT.wishlist.get().length));
   };
   const start = async () => {
-    try { await BT.demo.seed(); } catch (e) { console.warn('Demo data not seeded', e); }
     syncCustomer();
     await BT.sync?.start();
     BT.init.forEach(f => f());

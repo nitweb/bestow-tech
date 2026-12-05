@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -130,6 +132,32 @@ Route::middleware(['auth:admin', 'admin.active'])
         Route::get('/', 'CustomerList')->middleware('permission:customers.view')->name('list');
         Route::get('{customer}', 'CustomerShow')->middleware('permission:customers.view')->name('show');
         Route::patch('{customer}/status', 'CustomerStatus')->middleware('permission:customers.manage')->name('status');
+    });
+
+    Route::controller(OrderController::class)
+    ->middleware('permission:orders.manage')
+    ->prefix('orders')
+    ->as('order.')
+    ->group(function () {
+        Route::get('/', 'OrderList')->name('list');
+        Route::get('{order}', 'OrderShow')->name('show');
+        Route::get('{order}/invoice', 'OrderInvoice')->name('invoice');
+        Route::patch('{order}/status', 'OrderStatus')->name('status');
+        Route::patch('{order}/payment', 'OrderPayment')->name('payment');
+        Route::patch('{order}/cancel', 'OrderCancel')->name('cancel');
+    });
+
+    Route::controller(CouponController::class)
+    ->middleware('permission:marketing.manage')
+    ->prefix('coupons')
+    ->as('coupon.')
+    ->group(function () {
+        Route::get('/', 'CouponList')->name('list');
+        Route::get('add', 'CouponAdd')->name('add');
+        Route::post('/', 'CouponStore')->name('store');
+        Route::get('{coupon}/edit', 'CouponEdit')->name('edit');
+        Route::patch('{coupon}', 'CouponUpdate')->name('update');
+        Route::delete('{coupon}', 'CouponDelete')->name('delete');
     });
 
     Route::controller(DeliveryZoneController::class)

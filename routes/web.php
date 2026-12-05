@@ -4,6 +4,7 @@ use App\Http\Controllers\Frontend\AccountController;
 use App\Http\Controllers\Frontend\AddressController;
 use App\Http\Controllers\Frontend\CatalogController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ShopController;
 use App\Http\Controllers\Frontend\ShoppingController;
@@ -57,7 +58,6 @@ Route::controller(ShopController::class)
     Route::get('/brand/{brand}', 'Brand')->name('brand');
     Route::get('/product/{product}', 'Product')->name('product');
     Route::get('/campaign/{campaign?}', 'Campaign')->name('campaign');
-    Route::get('/order-success/{order?}', 'OrderSuccess')->where('order', '[A-Za-z0-9-]+')->name('order.success');
 });
 
 Route::middleware(['auth:web', 'customer.active'])
@@ -96,6 +96,14 @@ Route::controller(ShoppingController::class)
         Route::put('/shop/lists', 'ListsUpdate')->name('lists.update');
         Route::post('/shop/lists/merge', 'ListsMerge')->name('lists.merge');
     });
+});
+
+Route::controller(OrderController::class)
+->as('frontend.')
+->group(function () {
+    Route::post('/orders', 'Store')->middleware('throttle:10,1,orders')->name('order.store');
+    Route::post('/track-order/lookup', 'Track')->middleware('throttle:15,1,track')->name('order.track');
+    Route::get('/order-success/{order?}', 'Success')->where('order', '[A-Za-z0-9-]+')->name('order.success');
 });
 
 if (app()->environment('local', 'testing')) {
