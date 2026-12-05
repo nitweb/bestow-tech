@@ -34,6 +34,8 @@
     },
     async product(key) { const c = await api.catalog(); return c.products.find(p => p.id === +key || p.slug === key); },
     async byIds(ids) { const c = await api.catalog(); return ids.map(i => c.products.find(p => p.id === +i)).filter(Boolean); },
+    /* Prices, stock limits, discount and delivery are calculated by the server. */
+    quote(body) { return http('/cart/quote', { method: 'POST', body: JSON.stringify(body) }); },
     /* GET /products?cat&sub&brand[]&min&max&stock&sale&q&spec[Key][]&sort&page */
     async products(f = {}) {
       const c = await api.catalog(); await wait(BT.config.latency);

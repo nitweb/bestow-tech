@@ -22,6 +22,9 @@
     zones: { inside: { label: 'Inside Dhaka', charge: 70 }, nearby: { label: 'Nearby Dhaka', charge: 100 }, outside: { label: 'Outside Dhaka', charge: 130 } },
     /* Districts not listed here are "outside". Edit this map to change zones. */
     districtZone: { Dhaka: 'inside', Gazipur: 'nearby', Narayanganj: 'nearby', Manikganj: 'nearby', Munshiganj: 'nearby', Narsingdi: 'nearby' },
+    /* The server sends the zones and charges edited in the admin panel; the values above are only a fallback. */
     quote(district) { if (!district) return null; const key = BT.delivery.districtZone[district] || 'outside'; return { key, ...BT.delivery.zones[key] }; },
   };
+  const server = JSON.parse(document.body.dataset.delivery || 'null');
+  if (server && Object.keys(server.zones).length) Object.assign(BT.delivery, { zones: server.zones, districtZone: server.districtZone });
 })();

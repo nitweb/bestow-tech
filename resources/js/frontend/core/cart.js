@@ -15,13 +15,11 @@
     /* mode 'buy' prices only the Buy Now item (never coupons, never the cart). shipping is null until a district is chosen. */
     async totals({ mode, district } = {}) {
       const buy = mode === 'buy', one = store.get('buynow', null), l = buy ? (one ? [one] : []) : get();
-      const ps = await BT.api.byIds(l.map(i => i.id)), c = await BT.api.catalog();
-      const lines = l.map(i => ({ qty: i.qty, p: ps.find(p => p.id === i.id) })).filter(x => x.p);
-      const subtotal = lines.reduce((s, x) => s + x.p.price * x.qty, 0), saved = lines.reduce((s, x) => s + Math.max(0, x.p.oldPrice - x.p.price) * x.qty, 0);
-      const code = buy ? null : store.get('coupon', null), cp = c.coupons[code]; let discount = 0;
-      if (cp && subtotal >= cp.min) discount = cp.type === 'flat' ? cp.value : Math.min(cp.max, Math.round(subtotal * cp.value / 100));
-      const zone = lines.length ? BT.delivery.quote(district) : null, shipping = zone ? zone.charge : null;
-      return { lines, subtotal, saved, code: discount ? code : null, pending: !buy && code && !discount ? code : null, discount, zone, shipping, total: subtotal - discount + (shipping || 0) };
+      const code = buy ? null : store.get('coupon', null);
+      const q = await BT.api.quote({ items: l.map(i => ({ id: i.id, qty: i.qty })), coupon: code, district: district || null });
+      const ps = await BT.api.byIds(q.lines.map(i => i.id));
+      const lines = q.lines.map(i => { const p = ps.find(p => p.id === i.id); return p && { qty: i.qty, p: { ...p, price: i.price, oldPrice: i.oldPrice } }; }).filter(Boolean);
+      return { ...q, lines };
     },
     async coupon(code) {
       code = code.trim().toUpperCase(); const c = (await BT.api.catalog()).coupons[code], t = await cart.totals();

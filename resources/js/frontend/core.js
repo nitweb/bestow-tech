@@ -7,6 +7,7 @@ import './core/notify';
 import './core/cart';
 import './core/wishlist';
 import './core/compare';
+import './core/sync';
 import './core/products';
 import './core/avatar';
 import './components/header';

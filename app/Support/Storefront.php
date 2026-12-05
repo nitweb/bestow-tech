@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\Models\DeliveryZone;
+use App\Models\District;
+use App\Services\ShoppingLists;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 
@@ -24,7 +27,18 @@ class Storefront
                 'id' => $a->id, 'label' => $a->label, 'name' => $a->name, 'phone' => $a->phone,
                 'district' => $a->district->name, 'area' => $a->area->name, 'address' => $a->street,
             ])->all(),
+            'lists' => app(ShoppingLists::class)->get($user),
         ] : null;
+    }
+
+    /** Delivery zones and the districts in the two nearer ones, as edited in the admin panel. */
+    public static function delivery(): array
+    {
+        return [
+            'zones' => DeliveryZone::all()->mapWithKeys(fn (DeliveryZone $z) => [$z->slug => ['label' => $z->name, 'charge' => $z->charge]])->all(),
+            'districtZone' => District::with('zone')->whereHas('zone', fn ($q) => $q->where('slug', '!=', 'outside'))->get()
+                ->mapWithKeys(fn (District $d) => [$d->name => $d->zone->slug])->all(),
+        ];
     }
 
     public static function view(string $page, array $seo = [], array $routeParams = [], array $data = []): View

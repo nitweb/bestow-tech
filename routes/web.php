@@ -6,6 +6,7 @@ use App\Http\Controllers\Frontend\CatalogController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ShopController;
+use App\Http\Controllers\Frontend\ShoppingController;
 use App\Support\Storefront;
 use Illuminate\Support\Facades\Route;
 
@@ -83,6 +84,17 @@ Route::middleware(['auth:web', 'customer.active'])
         Route::patch('/{address}', 'Update')->whereNumber('address')->name('addresses.update');
         Route::patch('/{address}/default', 'MakeDefault')->whereNumber('address')->name('addresses.default');
         Route::delete('/{address}', 'Delete')->whereNumber('address')->name('addresses.delete');
+    });
+});
+
+Route::controller(ShoppingController::class)
+->as('frontend.')
+->group(function () {
+    Route::post('/cart/quote', 'Quote')->middleware('throttle:120,1')->name('cart.quote');
+
+    Route::middleware(['auth:web', 'throttle:120,1,lists'])->group(function () {
+        Route::put('/shop/lists', 'ListsUpdate')->name('lists.update');
+        Route::post('/shop/lists/merge', 'ListsMerge')->name('lists.merge');
     });
 });
 

@@ -24,7 +24,7 @@
 @stack('styles')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
 </head>
-<body data-user="{{ json_encode(\App\Support\Storefront::customer()) }}" data-page="{{ $seo['page'] }}" data-route="{{ json_encode((object) ($routeParams ?? [])) }}" data-preview="{{ app()->environment('local') ? '1' : '0' }}">
+<body data-user="{{ json_encode(\App\Support\Storefront::customer()) }}" data-delivery="{{ json_encode(\App\Support\Storefront::delivery()) }}" data-page="{{ $seo['page'] }}" data-route="{{ json_encode((object) ($routeParams ?? [])) }}" data-preview="{{ app()->environment('local') ? '1' : '0' }}">
 @include('frontend.layouts.icons')
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 @include('frontend.layouts.header')

@@ -12,6 +12,7 @@
   const start = async () => {
     try { await BT.demo.seed(); } catch (e) { console.warn('Demo data not seeded', e); }
     syncCustomer();
+    await BT.sync?.start();
     BT.init.forEach(f => f());
     const page = BT.pages?.[document.body.dataset.page];
     const flash = document.querySelector('[data-flash]');
