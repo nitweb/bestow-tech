@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../views/frontend";
+@source "../views/components";
 @source "../views/errors";
 @source "../js/frontend";
 @custom-variant dark (&:where(.dark, .dark *));
