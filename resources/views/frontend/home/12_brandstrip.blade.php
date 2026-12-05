@@ -1,0 +1,1 @@
+<section class="wrap mt-14 sm:mt-20 "><div class="mb-6 flex items-end justify-between gap-4"><div><p class="eyebrow">Shop by maker</p><h2 class="h-sec mt-1">Featured brands</h2></div><a class="link shrink-0 text-sm" href="/brands">View all →</a></div><div class="grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6" data-brandstrip></div></section>

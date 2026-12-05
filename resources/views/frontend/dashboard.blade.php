@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $seo['title'] }} | Bestow Tech BD</title>
+<meta name="description" content="{{ $seo['description'] }}">
+<meta name="robots" content="{{ $seo['robots'] }}">
+<link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}">
+<meta property="og:site_name" content="Bestow Tech BD">
+<meta property="og:type" content="{{ $seo['type'] ?? 'website' }}">
+<meta property="og:title" content="{{ $seo['title'] }} | Bestow Tech BD">
+<meta property="og:description" content="{{ $seo['description'] }}">
+<meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}">
+@isset($seo['image'])
+<meta property="og:image" content="{{ url($seo['image']) }}">
+@endisset
+<meta name="twitter:card" content="{{ isset($seo['image']) ? 'summary_large_image' : 'summary' }}">
+<meta name="theme-color" content="#f7941e">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="icon" href="/assets/frontend/images/icons/favicon.svg" type="image/svg+xml">
+@vite(array_merge(['resources/css/frontend.css', 'resources/js/frontend/core.js'], array_map(fn ($script) => "resources/js/frontend/{$script}.js", $seo['scripts'])))
+@stack('styles')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+</head>
+<body data-page="{{ $seo['page'] }}" data-route="{{ json_encode((object) ($routeParams ?? [])) }}" data-preview="{{ app()->environment('local') ? '1' : '0' }}">
+@include('frontend.layouts.icons')
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+@include('frontend.layouts.header')
+<main id="main" class="min-h-[70vh]">
+@yield('frontend_contents')
+</main>
+@include('frontend.layouts.footer')
+@include('frontend.layouts.floating')
+@stack('scripts')
+</body>
+</html>

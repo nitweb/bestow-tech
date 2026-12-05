@@ -1,0 +1,5 @@
+@extends('frontend.dashboard')
+
+@section('frontend_contents')
+<div class="wrap"><nav class="pt-5 text-xs" aria-label="Breadcrumb"><a href="/">Home</a> / <span class="text-ink">Campaign</span></nav><div class="card mt-4 grid items-center gap-4 !bg-brand-50 p-6 sm:grid-cols-[1.4fr_1fr] sm:p-12"><div><p class="eyebrow">Limited campaign</p><h1 class="mt-2 text-4xl font-bold sm:text-5xl">Campaign</h1><p class="mt-3" data-cdesc></p><div class="mt-5 flex gap-2" data-countdown></div></div><img data-cart-art src="/assets/frontend/images/categories/gpu.svg" alt="" width="300" height="300" class="mx-auto w-56"></div><div class="mt-5 flex gap-2 overflow-x-auto"><a class="chip shrink-0" data-camp="winter" href="/campaign/winter">Winter Upgrade</a><a class="chip shrink-0" data-camp="campus" href="/campaign/campus">Back to Campus</a><a class="chip shrink-0" data-camp="office" href="/campaign/office">Office Refresh</a></div><div class="grid-products mt-6" data-grid></div><div class="py-8 text-center"><p data-status></p><button class="btn btn-line" data-more>Load more</button></div></div>
+@endsection

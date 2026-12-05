@@ -1,0 +1,5 @@
+@extends('frontend.dashboard')
+
+@section('frontend_contents')
+<div class="wrap"><nav class="pt-5 text-xs" aria-label="Breadcrumb"><a href="/">Home</a> / <span class="text-ink">Compare Products</span></nav><div class="corner mt-4 pl-5 pt-3"><h1 class="text-3xl sm:text-4xl">Compare Products</h1><p class="mt-2 max-w-2xl">Up to four products side by side.</p></div></div><div class="wrap mt-6"><div data-cmp hidden><div class="mb-3 flex flex-wrap items-center gap-4"><label class="flex items-center gap-2 text-sm"><input type="checkbox" data-diff class="size-4 accent-[#f7941e]">Show differences only</label><button class="btn btn-line btn-sm" data-action="cmpClear">Clear all</button></div><div class="card overflow-x-auto p-2"><table class="w-full border-collapse" data-table></table></div></div><div class="card p-10 text-center" data-empty hidden><h2 class="text-xl">Nothing to compare yet</h2><p class="mt-1">Use the compare button on product cards.</p><a class="btn btn-primary mt-4" href="/categories">Browse products</a> <button type="button" class="btn btn-line mt-4" data-action="sampleCompare">Preview sample comparison</button></div></div>
+@endsection

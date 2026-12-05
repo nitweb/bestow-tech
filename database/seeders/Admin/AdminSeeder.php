@@ -3,20 +3,23 @@
 namespace Database\Seeders\Admin;
 
 use App\Models\Admin;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Creates the first admin from .env. An existing account is never overwritten.
      */
     public function run(): void
     {
-        $admin = new Admin();
-        $admin->name = 'Super Admin';
-        $admin->email = 'admin@admin.com';
-        $admin->password = bcrypt('admin@123##');
-        $admin->save();
+        ['name' => $name, 'email' => $email, 'password' => $password] = config('admin.seed');
+
+        if (blank($email) || strlen((string) $password) < 12) {
+            $this->command?->warn('Admin not created: set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in .env.');
+
+            return;
+        }
+
+        Admin::firstOrCreate(['email' => $email], ['name' => $name, 'password' => $password]);
     }
 }

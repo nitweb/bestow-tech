@@ -40,7 +40,8 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect($this->redirectTo($request, $guard));
+                // A plain `guest` middleware passes no guard name, so fall back to the default guard.
+                return redirect($this->redirectTo($request, $guard ?? Auth::getDefaultDriver()));
             }
         }
 
@@ -67,7 +68,7 @@ class RedirectIfAuthenticated
         }
 
         if($guard == 'web'){
-            return round('dashboard');
+            return route('dashboard');
         }
 
         return '/';

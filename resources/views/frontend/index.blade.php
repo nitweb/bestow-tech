@@ -1,0 +1,16 @@
+@extends('frontend.dashboard')
+
+@section('frontend_contents')
+    @include('frontend.home.01_hero')
+    @include('frontend.home.02_section')
+    @include('frontend.home.03_cats')
+    @include('frontend.home.04_countdown')
+    @include('frontend.home.05_action')
+    @include('frontend.home.06_section')
+    @include('frontend.home.07_set')
+    @include('frontend.home.08_section')
+    @include('frontend.home.09_set')
+    @include('frontend.home.10_set')
+    @include('frontend.home.11_set')
+    @include('frontend.home.12_brandstrip')
+@endsection
