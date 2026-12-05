@@ -4,6 +4,7 @@
   const COVERED = ['Processor', 'RAM', 'Storage', 'Graphics', 'Display', 'Size'];
   const AVAIL = { in: 'In Stock', out: 'Out of Stock', pre: 'Pre-order' };
   (BT.pages ||= {}).listing = async () => {
+    $('[data-ssr-pages]')?.remove();
     const root = $('[data-listing]'), grid = $('[data-grid]'), c = await BT.api.catalog(), u = BT.params();
     const mode = root.dataset.mode || '', brandPage = location.pathname.startsWith('/brand/');
     const cat = c.categories.find(k => k.slug === u.get('cat'));

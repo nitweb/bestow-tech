@@ -2,6 +2,12 @@
 
 /* Default <head> data and page scripts per storefront page. Moves to the CMS in Phase 8. */
 return [
+    /* Browser-preview coupons until real coupons arrive with checkout (Phase 7). */
+    'demo_coupons' => [
+        'BESTOW5' => ['type' => 'percent', 'value' => 5, 'max' => 3000, 'min' => 5000],
+        'WELCOME500' => ['type' => 'flat', 'value' => 500, 'min' => 10000],
+    ],
+
     'pages' => [
         'about' => [
             'title' => 'About Us',

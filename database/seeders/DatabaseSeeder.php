@@ -29,5 +29,10 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             LocationSeeder::class,
         ]);
+
+        // Sample products never reach a production database.
+        if (app()->environment('local', 'testing')) {
+            $this->call(DemoCatalogSeeder::class);
+        }
     }
 }

@@ -10,6 +10,9 @@ use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryZoneController;
 use App\Http\Controllers\Admin\RoleController;
@@ -78,6 +81,45 @@ Route::middleware(['auth:admin', 'admin.active'])
         Route::get('/', 'AccountEdit')->name('edit');
         Route::patch('/', 'AccountUpdate')->name('update');
         Route::put('password', 'PasswordUpdate')->name('password');
+    });
+
+    Route::controller(ProductController::class)
+    ->middleware('permission:products.manage')
+    ->prefix('products')
+    ->as('product.')
+    ->group(function () {
+        Route::get('/', 'ProductList')->name('list');
+        Route::get('add', 'ProductAdd')->name('add');
+        Route::post('/', 'ProductStore')->name('store');
+        Route::get('{product}/edit', 'ProductEdit')->name('edit');
+        Route::patch('{product}', 'ProductUpdate')->name('update');
+        Route::delete('{product}', 'ProductDelete')->name('delete');
+    });
+
+    Route::controller(CategoryController::class)
+    ->middleware('permission:categories.manage')
+    ->prefix('categories')
+    ->as('category.')
+    ->group(function () {
+        Route::get('/', 'CategoryList')->name('list');
+        Route::get('add', 'CategoryAdd')->name('add');
+        Route::post('/', 'CategoryStore')->name('store');
+        Route::get('{category}/edit', 'CategoryEdit')->name('edit');
+        Route::patch('{category}', 'CategoryUpdate')->name('update');
+        Route::delete('{category}', 'CategoryDelete')->name('delete');
+    });
+
+    Route::controller(BrandController::class)
+    ->middleware('permission:brands.manage')
+    ->prefix('brands')
+    ->as('brand.')
+    ->group(function () {
+        Route::get('/', 'BrandList')->name('list');
+        Route::get('add', 'BrandAdd')->name('add');
+        Route::post('/', 'BrandStore')->name('store');
+        Route::get('{brand}/edit', 'BrandEdit')->name('edit');
+        Route::patch('{brand}', 'BrandUpdate')->name('update');
+        Route::delete('{brand}', 'BrandDelete')->name('delete');
     });
 
     Route::controller(DeliveryZoneController::class)

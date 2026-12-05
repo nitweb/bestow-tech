@@ -9,7 +9,7 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let catalog, locations;
   async function load() {
-    const r = await fetch('/assets/frontend/data/catalog.json'); if (!r.ok) throw new Error('Catalog unavailable'); return r.json();
+    const r = await fetch('/catalog.json', { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('Catalog unavailable'); return r.json();
   }
   async function http(path, opts = {}) {
     const r = await fetch(BT.config.apiBase + path, { headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '' }, ...opts });
@@ -20,7 +20,7 @@
   BT.facet = (p, k) => {
     const s = p.specs;
     if (k === 'Product Type') return p.sub.split('-').map(w => (['pc', 'ssd', 'hdd', 'ram', 'cpu', 'ups', 'ip'].includes(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
-    if (k === 'Display Size') { const v = s.Size || s.Display; const m = v && String(v).match(/^([\d.]+)"/); return m ? m[1] + '"' : undefined; }
+    if (k === 'Display Size') { const v = s.Size || s.Display; const m = v && String(v).match(/^([\d.]+)["″]/); return m ? m[1] + '"' : undefined; }
     if (k === 'Processor') return s.Processor?.replace(/\s+\d{4}[A-Z0-9]*$/, '');
     if (k === 'RAM') return p.sub === 'ram' ? s.Capacity : s.RAM?.replace(/\s*DDR\d/, '');
     if (k === 'Storage') return ['ssd', 'hdd'].includes(p.sub) ? s.Capacity : s.Storage;

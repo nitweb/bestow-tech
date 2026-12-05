@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Frontend\AccountController;
+use App\Http\Controllers\Frontend\CatalogController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ShopController;
@@ -13,6 +14,8 @@ Route::controller(HomeController::class)
 ->group(function () {
     Route::get('/', 'Index')->name('home');
 });
+
+Route::get('/catalog.json', [CatalogController::class, 'Feed'])->name('frontend.catalog');
 
 Route::controller(PageController::class)
 ->as('frontend.')

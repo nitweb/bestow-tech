@@ -3,7 +3,10 @@
 use App\Models\Admin;
 use App\Models\User;
 
-beforeEach(fn () => $this->withoutVite());
+beforeEach(function () {
+    $this->withoutVite();
+    $this->seed(Database\Seeders\DemoCatalogSeeder::class);
+});
 
 it('renders every storefront page', function (string $url) {
     $this->get($url)->assertOk()->assertSee('Bestow Tech');
@@ -30,7 +33,7 @@ it('renders product details on the server', function () {
 });
 
 it('redirects numeric product links to the slug', function () {
-    $this->get('/product/1')->assertRedirect('/product/asus-zenbook-14-oled-ux3405')->assertStatus(301);
+    $this->get('/product/'.App\Models\Product::where('slug', 'asus-zenbook-14-oled-ux3405')->value('id'))->assertRedirect('/product/asus-zenbook-14-oled-ux3405')->assertStatus(301);
 });
 
 it('does not allow public admin registration', function () {

@@ -20,7 +20,7 @@
   BT.pcRules = { problems, watts };
   (BT.pages ||= {}).builder = async () => {
     const c = await BT.api.catalog(), find = id => c.products.find(p => p.id === +id);
-    const of = s => c.products.filter(p => (s === 'monitor' ? p.cat === s : p.sub === s));
+    const of = s => c.products.filter(p => (s === 'monitor' ? p.cat === s : p.sub === s) && (p.compat || !['processor', 'motherboard', 'ram', 'graphics-card', 'power-supply', 'cpu-cooler', 'casing'].includes(s)));
     const shared = BT.params().get('build');
     const parse = s => Object.fromEntries(String(s).split(',').map(x => x.split('-')).filter(([k, id]) => SLOTS.some(sl => sl[0] === k && of(sl[2]).some(p => p.id === +id))).map(([k, id]) => [k, +id]));
     let ids = shared ? parse(shared) : store.get('build', {});
