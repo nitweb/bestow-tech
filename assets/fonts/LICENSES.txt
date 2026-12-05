@@ -1,2 +1,0 @@
-Inter and Inter Display (c) The Inter Project Authors, SIL Open Font License 1.1.
-Icons: Lucide (ISC License). Notifications: SweetAlert2 (MIT).
